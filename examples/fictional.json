@@ -1,0 +1,53 @@
+{
+  "shared_observation_fields": {
+    "source": "fictional-demo",
+    "observed_at": "2025-04-12T18:30:00+00:00",
+    "tour": "ATP",
+    "tournament_source_id": "demo-cup",
+    "tournament_name": "Fictional Cup",
+    "surface": "Hard",
+    "round_name": "Quarterfinal"
+  },
+  "observations": [
+    {
+      "source_match_id": "demo-01", "scheduled_at": "2025-04-12T14:00:00+00:00",
+      "player1_source_id": "demo-a", "player1_name": "Player A",
+      "player2_source_id": "demo-b", "player2_name": "Player B",
+      "raw_status": "completed", "winner_side": 1, "scoreline": "6-4 6-3"
+    },
+    {
+      "source_match_id": "demo-02", "scheduled_at": "2025-04-12T14:00:00+00:00",
+      "player1_source_id": "demo-c", "player1_name": "Player C",
+      "player2_source_id": "demo-d", "player2_name": "Player D",
+      "raw_status": "retired", "winner_side": 2, "scoreline": "2-6 1-3 ret."
+    },
+    {
+      "source_match_id": "demo-03", "scheduled_at": "2025-04-12T16:00:00+00:00",
+      "player1_source_id": "demo-e", "player1_name": "Player E",
+      "player2_source_id": "demo-f", "player2_name": "Player F",
+      "raw_status": "W/O", "winner_side": 2, "scoreline": null
+    },
+    {
+      "source_match_id": "demo-04", "scheduled_at": "2025-04-12T16:00:00+00:00",
+      "player1_source_id": "demo-g", "player1_name": "Player G",
+      "player2_source_id": "demo-h", "player2_name": "Player H",
+      "raw_status": null, "winner_side": null, "scoreline": "7-5 6-4"
+    }
+  ],
+  "canonical_result_claims": [
+    {
+      "source_match_id": "demo-01", "canonical_match_id": "example-match-01",
+      "canonical_tournament_id": "example-cup", "tour": "ATP", "round": "Quarterfinal",
+      "canonical_player1_id": "example-player-a", "canonical_player2_id": "example-player-b",
+      "canonical_winner_id": "example-player-a", "status": "completed",
+      "effective_at": "2025-04-12T14:00:00Z"
+    },
+    {
+      "source_match_id": "demo-conflict", "canonical_match_id": "example-match-alias",
+      "canonical_tournament_id": "example-cup", "tour": "ATP", "round": "QUARTERFINAL",
+      "canonical_player1_id": "example-player-b", "canonical_player2_id": "example-player-a",
+      "canonical_winner_id": "example-player-b", "status": "completed",
+      "effective_at": "2025-04-12T17:00:00+03:00"
+    }
+  ]
+}
