@@ -20,13 +20,13 @@ python -m unittest discover -s tests -v
 | Walkover | A winner was declared without play | Exclude from ordinary updates |
 | Missing status | The observation has no explicit status | Preserve it as unknown |
 
-[Read the actual console output](docs/example.md) · [Inspect the sample records](examples/fictional.json)
+[Read the console output](docs/example.md) or [inspect the sample records](examples/fictional.json).
 
 ## How two IDs can describe one match
 
-An ID can distinguish two source records while both describe the same event. The integrity check groups ordinary results by tour, tournament, unordered player pair, normalized round and effective time in UTC. In the example, swapping the players and displaying the same instant at a different UTC offset still produces a collision. A disagreement about the winner is reported with references to both records for review. [Integrity check](tennisquant_data/result_integrity.py) · [Tests](tests/test_pipeline.py)
+An ID can distinguish two source records while both describe the same event. The integrity check groups ordinary results by tour, tournament, unordered player pair, normalized round and effective time in UTC. In the example, swapping the players and displaying the same instant at a different UTC offset still produces a collision. A disagreement about the winner is reported with references to both records for review. [Read the integrity check](tennisquant_data/result_integrity.py) and its [regression tests](tests/test_pipeline.py).
 
-The eligibility check answers a different question. It looks at one observation and requires explicit ordinary completion, a winner and a played score. The example also checks the observation's required fields. Try replacing the fictional completed score with `W/O` while keeping the completion label and rerun it. [Observation contract](tennisquant_data/models.py) · [Status normalization](tennisquant_data/status.py) · [Eligibility rule](tennisquant_data/eligibility.py)
+The eligibility check answers a different question. It looks at one observation and requires explicit ordinary completion, a winner and a played score. The example also checks the observation's required fields. Try replacing the fictional completed score with `W/O` while keeping the completion label and rerun it. [Inspect the observation contract](tennisquant_data/models.py), [status normalization](tennisquant_data/status.py) and [eligibility rule](tennisquant_data/eligibility.py).
 
 ## How this fits TennisQuant
 
